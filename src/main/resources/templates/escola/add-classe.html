@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Classe</title>
+    <link rel="stylesheet" href="/css.css">
+</head>
+<body>
+    <h1>Cadastrar Nova Classe</h1>
+
+    <form th:action="@{/classes/store}" th:object="${classe}" method="post">
+        <div>
+            <label for="disciplina">Disciplina</label>
+            <input type="text" id="disciplina" th:field="*{disciplina}" required placeholder="Digite o nome da disciplina">
+        </div>
+        <div>
+            <button type="submit">Cadastrar Classe</button>
+        </div>
+    </form>
+    
+    <a href="/escola/index">Voltar para a lista de Classes</a>
+</body>
+</html>

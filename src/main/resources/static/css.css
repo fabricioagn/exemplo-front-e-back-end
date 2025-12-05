@@ -1,0 +1,270 @@
+/* ====== Base / Reset ====== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 32px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: #1f2937; /* gray-800 */
+  background: #f8fafc; /* gray-50 */
+  line-height: 1.5;
+}
+
+/* ====== Layout ====== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* ====== Headings / Links ====== */
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 16px;
+  color: #0f172a; /* slate-900 */
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 0 0 16px;
+  color: #111827; /* gray-900 */
+}
+
+a {
+  color: #0ea5e9; /* sky-500 */
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Banner link styling for the dashboard title */
+.header-link h1 {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #0ea5e9;
+  color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(14,165,233,.25);
+}
+
+.header-link h1:hover {
+  background: #0284c7;
+}
+
+/* ====== Forms ====== */
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 680px;
+}
+
+form div {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-weight: 600;
+  color: #374151; /* gray-700 */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.95rem;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+input::placeholder {
+  color: #9ca3af; /* gray-400 */
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14,165,233,.2);
+  background: #f9fafb; /* gray-50 */
+}
+
+/* Inline form groups for compact actions */
+.form-inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* ====== Buttons ====== */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #10b981; /* emerald-500 */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, transform .05s, box-shadow .15s;
+  box-shadow: 0 2px 6px rgba(16,185,129,.25);
+}
+
+button:hover,
+.btn:hover {
+  background: #059669;
+}
+
+button:active,
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Secondary / danger actions */
+.btn-link {
+  background: transparent;
+  color: #0ea5e9;
+  box-shadow: none;
+  padding: 0;
+}
+
+.btn-danger {
+  background: #ef4444; /* red-500 */
+  box-shadow: 0 2px 6px rgba(239,68,68,.25);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+/* ====== Tables ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead th {
+  background: #f1f5f9; /* slate-100 */
+  color: #0f172a; /* slate-900 */
+  text-align: left;
+  padding: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: #374151;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Lists inside table cells */
+td ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Action links in table */
+td a {
+  margin-right: 8px;
+}
+
+/* ====== Alerts ====== */
+.alert {
+  padding: 12px 14px;
+  border: 1px solid #fecaca; /* red-200 */
+  background: #fee2e2; /* red-100 */
+  color: #7f1d1d; /* red-900 */
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ====== Utility spacing ====== */
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 24px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .form-inline {
+    grid-template-columns: 1fr;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table,
+  table tbody,
+  table tr,
+  table td {
+    display: block;
+    width: 100%;
+  }
+
+  table tr {
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px;
+    background: #ffffff;
+  }
+
+  table td {
+    border: none;
+    padding: 8px 0;
+  }
+
+  table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 700;
+    color: #6b7280; /* gray-500 */
+  }
+}

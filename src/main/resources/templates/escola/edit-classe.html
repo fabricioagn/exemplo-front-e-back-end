@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Classe</title>
+    <link rel="stylesheet" href="/css.css">
+</head>
+<body>
+    <h1>Editar Classe</h1>
+
+    <form th:action="@{/classes/update/{id}(id=${classe.id})}" th:object="${classe}" method="post">
+        <label>Disciplina:</label><br>
+        <input type="text" th:field="*{disciplina}" required><br><br>
+
+        <button type="submit">Salvar Alterações</button>
+        <a href="/escola/index">Cancelar</a>
+    </form>
+</body>
+</html>

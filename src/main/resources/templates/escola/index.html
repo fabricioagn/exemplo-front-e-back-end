@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Escolar</title>
+    <link rel="stylesheet" href="/css.css">
+</head>
+<body>
+
+    <a href="/escola/index"><h1>Dashboard Escolar</h1></a>
+
+    <p th:if="${erro == 'disciplina_duplicada'}" style="color:red;">O aluno já está matriculado em uma classe dessa disciplina!</p>
+    <!-- ADICIONAR ALUNO A CLASSE -->
+    <section>
+        <h2>Adicionar Aluno a uma Classe</h2>
+        <form th:action="@{/classes/add-aluno}" method="post">
+            <label>Aluno:</label>
+            <select name="aluno_cpf" required>
+                <option value="" disabled selected>Escolha um aluno</option>
+                <option th:each="aluno : ${alunos}" th:value="${aluno.cpf}" th:text="${aluno.nome}"></option>
+            </select>
+
+            <label>Classe:</label>
+            <select name="class_id" required>
+                <option value="" disabled selected>Escolha uma classe</option>
+                <option th:each="classe : ${classes}" th:value="${classe.id}" th:text="${classe.disciplina}"></option>
+            </select>
+
+            <!-- Se você usa Spring Security, descomente a linha abaixo para incluir CSRF token -->
+            <!-- <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/> -->
+
+            <button type="submit">Adicionar</button>
+        </form>
+    </section>
+
+    <!-- REMOVER ALUNO DE CLASSE -->
+    <section>
+        <h2>Remover Aluno de uma Classe</h2>
+        <form th:action="@{/classes/remove-aluno}" method="post">
+            <label>Aluno:</label>
+            <select name="aluno_cpf" required>
+                <option value="" disabled selected>Escolha um aluno</option>
+                <option th:each="aluno : ${alunos}" th:value="${aluno.cpf}" th:text="${aluno.nome}"></option>
+            </select>
+
+            <label>Classe:</label>
+            <select name="class_id" required>
+                <option value="" disabled selected>Escolha uma classe</option>
+                <option th:each="classe : ${classes}" th:value="${classe.id}" th:text="${classe.disciplina}"></option>
+            </select>
+
+            <!-- CSRF token se necessário -->
+            <!-- <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/> -->
+
+            <button type="submit">Remover</button>
+        </form>
+    </section>
+
+    <hr>
+
+
+    <!-- ==================== SEÇÃO DE ALUNOS ==================== -->
+    <section>
+        <h2>Alunos</h2>
+        <a href="/alunos/new">Novo Aluno</a>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>CPF</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>RA</th>
+                    <th>Idade</th>
+                    <th>Classes</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="aluno : ${alunos}">
+                    <td th:text="${aluno.cpf}"></td>
+                    <td th:text="${aluno.nome}"></td>
+                    <td th:text="${aluno.email}"></td>
+                    <td th:text="${aluno.ra}"></td>
+                    <td th:text="${aluno.idade}"></td>
+                    <td>
+                        <ul>
+                            <li th:each="classe : ${aluno.classes}" th:text="${classe.disciplina}"></li>
+                        </ul>
+                    </td>
+                    <td>
+                        <a th:href="@{/alunos/edit/{cpf}(cpf=${aluno.cpf})}">Editar</a> |
+                        <a th:href="@{/alunos/delete/{cpf}(cpf=${aluno.cpf})}">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== SEÇÃO DE CLASSES ==================== -->
+    <section>
+        <h2>Classes</h2>
+        <a href="/classes/new">Nova Classe</a>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Disciplina</th>
+                    <th>Professor</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="classe : ${classes}">
+                    <td th:text="${classe.id}"></td>
+                    <td th:text="${classe.disciplina}"></td>
+                    <td th:text="${classe.funcionario != null ? classe.funcionario.nome : 'Sem professor'}"></td>
+                    <td>
+                        <a th:href="@{/classes/edit/{id}(id=${classe.id})}">Editar</a> |
+                        <a th:href="@{/classes/delete/{id}(id=${classe.id})}">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== SEÇÃO DE PROFESSORES ==================== -->
+    <section>
+        <h2>Professores</h2>
+        <a href="/professores/new">Novo Professor</a>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>CPF</th>
+                    <th>Nome</th>
+                    <th>Idade</th>
+                    <th>Salário</th>
+                    <th>Classes</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="professor : ${professores}">
+                    <td th:text="${professor.cpf}"></td>
+                    <td th:text="${professor.nome}"></td>
+                    <td th:text="${professor.idade}"></td>
+                    <td th:text="${professor.salario}"></td>
+                    <td>
+                        <ul>
+                            <li th:each="classe : ${professor.classes}" th:text="${classe.disciplina}"></li>
+                        </ul>
+                    </td>
+                    <td>
+                        <a th:href="@{/professores/edit/{cpf}(cpf=${professor.cpf})}">Editar</a> |
+                        <a th:href="@{/professores/delete/{cpf}(cpf=${professor.cpf})}">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+        <hr>
+
+    <!-- ==================== RELACIONAR PROFESSOR E CLASSE ==================== -->
+    <section>
+        <h2>Relacionar Professor a uma Classe</h2>
+        <form th:action="@{/classes/assign-professor}" method="post">
+            <label>Professor:</label>
+            <select name="professor_cpf" required>
+                <option value="" disabled selected>Escolha um professor</option>
+                <option th:each="professor : ${professores}" th:value="${professor.cpf}" th:text="${professor.nome}"></option>
+            </select>
+
+            <label>Classe:</label>
+            <select name="class_id" required>
+                <option value="" disabled selected>Escolha uma classe</option>
+                <option th:each="classe : ${classes}" th:value="${classe.id}" th:text="${classe.disciplina}"></option>
+            </select>
+
+            <button type="submit">Associar</button>
+        </form>
+    </section>
+
+
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicione um professor á classe</title>
+    <link rel="stylesheet" href="/css.css">
+</head>
+<body>
+    <h1>Professores</h1>
+
+    <form th:action="@{/classes/edit/{id}(id=${classe.id}){id}(id=${professor.id})}" th:object="${professor}" method="put">
+        
+        <label for="Professor">Professor:</label>
+
+        <select id="Professor" name="professor_id" required>
+            <option th:each="professor : ${professores}" 
+                    th:text="${professor.id}" 
+                    th:text="${professor.nome}">
+            </option>
+        </select>
+
+        <button type="submit">Gravar</button>
+    </form>
+    
+    <a href="/escola/index">Voltar</a>
+</body>
+</html>
